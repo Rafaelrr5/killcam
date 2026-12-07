@@ -1,0 +1,25 @@
+{
+	"schemaVersion": 1,
+	"id": "killcam",
+	"version": "${version}",
+	"name": "Killcam",
+	"description": "When you die, watch the last seconds again from a cinematic camera, ending in slow motion on who got you.",
+	"authors": ["Rafael Rocha Ribeiro"],
+	"contact": {
+		"sources": "https://github.com/Rafaelrr5/killcam"
+	},
+	"license": "MIT",
+	"environment": "client",
+	"entrypoints": {
+		"client": ["io.github.rafaelrr5.killcam.client.KillcamClient"]
+	},
+	"mixins": [
+		{ "config": "killcam.client.mixins.json", "environment": "client" }
+	],
+	"depends": {
+		"fabricloader": ">=0.16.0",
+		"minecraft": "~1.21.1",
+		"java": ">=21",
+		"fabric-api": "*"
+	}
+}

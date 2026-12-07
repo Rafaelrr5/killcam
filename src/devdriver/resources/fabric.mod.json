@@ -1,0 +1,12 @@
+{
+	"schemaVersion": 1,
+	"id": "killcam-devdriver",
+	"version": "0.0.0",
+	"name": "Killcam dev driver (not shipped)",
+	"environment": "client",
+	"entrypoints": {
+		"client": ["io.github.rafaelrr5.killcam.dev.KillcamDev"]
+	},
+	"mixins": ["killcam-devdriver.mixins.json"],
+	"depends": { "killcam": "*" }
+}

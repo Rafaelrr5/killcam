@@ -1,0 +1,89 @@
+plugins {
+	id 'net.fabricmc.fabric-loom-remap' version "${loom_version}"
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+	archivesName = project.archives_base_name
+}
+
+loom {
+	splitEnvironmentSourceSets()
+}
+
+sourceSets {
+	// Dev-only driver that scripts a death and records the killcam (never part of the published jar).
+	devdriver {
+		compileClasspath += sourceSets.main.compileClasspath + sourceSets.main.output + sourceSets.client.compileClasspath + sourceSets.client.output
+		runtimeClasspath += sourceSets.main.runtimeClasspath + sourceSets.main.output + sourceSets.client.runtimeClasspath + sourceSets.client.output
+	}
+}
+
+loom {
+	mods {
+		"killcam" {
+			sourceSet sourceSets.main
+			sourceSet sourceSets.client
+		}
+		"killcam-devdriver" {
+			sourceSet sourceSets.devdriver
+		}
+	}
+
+	runs {
+		footage {
+			client()
+			name "Killcam footage"
+			source sourceSets.devdriver
+			vmArg "-Dkillcam.dev=${project.findProperty('devOut') ?: project.layout.buildDirectory.dir('footage').get().asFile.absolutePath}"
+			vmArg "-Dkillcam.dev.scene=${project.findProperty('devScene') ?: 'skeleton'}"
+			vmArg "-Xmx1536m"
+			programArgs "--width", "1280", "--height", "720"
+			runDir "build/footage-run"
+		}
+	}
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	mappings loom.officialMojangMappings()
+	modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+
+	testImplementation "org.junit.jupiter:junit-jupiter:5.11.4"
+	testRuntimeOnly "org.junit.platform:junit-platform-launcher"
+}
+
+test {
+	useJUnitPlatform()
+}
+
+processResources {
+	def version = project.version
+	inputs.property "version", version
+
+	filesMatching("fabric.mod.json") {
+		expand "version": version
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = 21
+}
+
+java {
+	withSourcesJar()
+	sourceCompatibility = JavaVersion.VERSION_21
+	targetCompatibility = JavaVersion.VERSION_21
+}
+
+jar {
+	def projectName = project.name
+	inputs.property "projectName", projectName
+
+	from("LICENSE") {
+		rename { "${it}_$projectName" }
+	}
+}

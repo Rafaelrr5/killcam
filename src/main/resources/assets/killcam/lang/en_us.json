@@ -1,0 +1,7 @@
+{
+	"killcam.title": "Killcam",
+	"killcam.label": "KILLCAM",
+	"killcam.skip": "Space: skip",
+	"killcam.killer_health": "%s had %s ❤ left",
+	"killcam.watch": "Watch killcam"
+}

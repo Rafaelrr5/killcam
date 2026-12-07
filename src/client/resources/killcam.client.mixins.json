@@ -1,0 +1,17 @@
+{
+	"required": true,
+	"package": "io.github.rafaelrr5.killcam.client.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"client": [
+		"CameraMixin",
+		"DeathScreenAccessor",
+		"EntityRenderDispatcherMixin",
+		"GameRendererMixin",
+		"LivingEntityMixin",
+		"MinecraftMixin",
+		"WalkAnimationStateAccessor"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

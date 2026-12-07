@@ -76,12 +76,17 @@ public final class KillcamClient implements ClientModInitializer {
 	 * Hook for Minecraft#setScreen. Returns true when the death screen was replaced by the killcam.
 	 */
 	public static boolean interceptDeathScreen(Minecraft mc, DeathScreen screen) {
-		if (passThrough || !config.autoPlay || Replay.active() != null) return false;
+		if (passThrough || Replay.active() != null) return false;
 		// The death packet can arrive before the client has ticked with 0 health: record that last frame now.
 		if (mc.player != null && !wasDead) RECORDER.tick(mc);
 		Component message = ((DeathScreenAccessor) screen).killcam$causeOfDeath();
 		Replay r = Replay.create(mc, RECORDER, config, screen, message);
 		if (r == null) return false;
+		if (!config.autoPlay) {
+			// No automatic replay, but the death screen still offers the button.
+			Replay.keepForButton(r);
+			return false;
+		}
 		mc.setScreen(new KillcamScreen(r));
 		Replay.start(r);
 		return true;

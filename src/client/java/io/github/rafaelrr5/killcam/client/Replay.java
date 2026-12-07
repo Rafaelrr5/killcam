@@ -143,6 +143,10 @@ public final class Replay {
 		return true;
 	}
 
+	static void keepForButton(Replay r) {
+		lastFinished = r;
+	}
+
 	static boolean hasReplayFor(DeathScreen screen) {
 		return lastFinished != null && lastFinished.deathScreen == screen;
 	}
